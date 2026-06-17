@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Community &amp; Contributions — Jharna Saxena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080808;--fg:#eeebe5;--fg2:#c8c4bc;--fg3:#7a7672;
+  --cyan:#00c8ff;--pink:#ff2d78;--lime:#b8ff00;--purple:#9b5de5;--orange:#ff6b00;
+  --mid:#1e1e1e;--dim:#2c2c2c;--dimmer:#111;
+  --fd:'Bebas Neue',sans-serif;--fb:'Inter',sans-serif;--fm:'JetBrains Mono',monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+body.light{--bg:#f4f1eb;--fg:#0a0a0a;--fg2:#2a2826;--fg3:#6a6560;--mid:#dedad2;--dim:#ccc8c0;--dimmer:#e8e4dc}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--fb);cursor:none;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .5s,color .5s}
+::selection{background:var(--pink);color:#fff}
+#cur{position:fixed;width:9px;height:9px;background:var(--fg);border-radius:50%;pointer-events:none;z-index:8999;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .18s,height .18s}
+#cur-o{position:fixed;width:34px;height:34px;border:1px solid rgba(255,255,255,.22);border-radius:50%;pointer-events:none;z-index:8998;transform:translate(-50%,-50%);transition:width .22s,height .22s}
+#cur.big{width:44px;height:44px}
+#cur.press{width:5px;height:5px}
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--pink);z-index:900;width:0;box-shadow:0 0 10px var(--pink);transition:width .06s}
+#s-pct{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:600;display:flex;flex-direction:column;align-items:center;gap:8px}
+#s-pct .s-bar{width:1px;height:60px;background:var(--mid);overflow:hidden}
+#s-fill{width:100%;height:0%;background:var(--pink);transition:height .08s}
+#s-num{font-family:var(--fm);font-size:8px;letter-spacing:.14em;color:var(--fg3);writing-mode:vertical-rl}
+#shift-hint{position:fixed;bottom:24px;left:48px;z-index:600;font-family:var(--fm);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg3);display:flex;align-items:center;gap:7px;cursor:pointer;transition:color .2s}
+#shift-hint:hover{color:var(--pink)}
+#shift-hint kbd{font-family:var(--fm);font-size:8px;border:1px solid currentColor;border-radius:2px;padding:2px 6px}
+
+/* NAV */
+nav{position:fixed;top:0;inset-inline:0;z-index:700;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px 48px;border-bottom:1px solid transparent;transition:background .3s,border-color .3s,backdrop-filter .3s}
+nav.scrolled{background:rgba(8,8,8,.9);border-color:var(--mid);backdrop-filter:blur(24px)}
+body.light nav.scrolled{background:rgba(244,241,235,.92)}
+.nav-l,.nav-r{display:flex;gap:24px;align-items:center}
+.nav-r{justify-content:flex-end}
+.nav-logo{font-family:var(--fd);font-size:20px;letter-spacing:.08em;color:var(--fg);text-decoration:none;transition:color .2s}
+.nav-logo:hover{color:var(--pink)}
+nav a.nl{font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg3);text-decoration:none;position:relative;transition:color .18s}
+nav a.nl::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--pink);transition:width .28s}
+nav a.nl:hover{color:var(--fg)}
+nav a.nl:hover::after,nav a.nl.active::after{width:100%}
+nav a.nl.active{color:var(--pink)}
+.nav-badge{font-family:var(--fm);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);border:1px solid rgba(255,45,120,.3);padding:5px 11px;display:flex;align-items:center;gap:6px;animation:pulseB 2.8s ease-in-out infinite}
+.nav-dot{width:5px;height:5px;background:var(--pink);border-radius:50%;animation:blink 1.9s ease infinite}
+@keyframes pulseB{0%,100%{border-color:rgba(255,45,120,.18)}50%{border-color:rgba(255,45,120,.65)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.1}}
+#clk{font-family:var(--fm);font-size:9.5px;color:var(--fg3);min-width:76px;text-align:right}
+
+/* HERO */
+.hero{min-height:55vh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 56px 72px;border-bottom:1px solid var(--mid);position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,45,120,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,45,120,.025) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 80% 80% at 20% 60%,black 20%,transparent 100%);mask-image:radial-gradient(ellipse 80% 80% at 20% 60%,black 20%,transparent 100%)}
+.splash{position:absolute;border-radius:50%;pointer-events:none;filter:blur(100px)}
+.sp1{width:480px;height:480px;background:rgba(255,45,120,.08);top:-80px;right:-60px;animation:dA 13s ease-in-out infinite alternate}
+.sp2{width:320px;height:320px;background:rgba(0,200,255,.05);bottom:-40px;left:-40px;animation:dB 15s ease-in-out infinite alternate}
+@keyframes dA{from{transform:translate(0,0)}to{transform:translate(30px,25px)}}
+@keyframes dB{from{transform:translate(0,0)}to{transform:translate(-20px,30px)}}
+.h-inner{position:relative;z-index:2}
+.h-eyebrow{font-family:var(--fm);font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--pink);margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.h-eyebrow a{color:var(--pink);text-decoration:none;opacity:.7;transition:opacity .2s}
+.h-eyebrow a:hover{opacity:1}
+.h-title{font-family:var(--fd);font-size:clamp(80px,12vw,172px);line-height:.84;letter-spacing:.02em;text-transform:uppercase;overflow:hidden}
+.hline{display:block;overflow:hidden}
+.hli{display:block;transform:translateY(110%);transition:transform 1s var(--ease)}
+.hli.in{transform:translateY(0)}
+.hline:nth-child(2) .hli{transition-delay:.08s}
+.chroma{position:relative;display:inline-block;color:var(--fg)}
+.chroma::before{content:attr(data-text);position:absolute;inset:0;color:var(--pink);clip-path:polygon(0 0,100% 0,100% 46%,0 46%);transform:translateX(-3px);opacity:.45;pointer-events:none}
+.chroma::after{content:attr(data-text);position:absolute;inset:0;color:var(--cyan);clip-path:polygon(0 54%,100% 54%,100% 100%,0 100%);transform:translateX(3px);opacity:.35;pointer-events:none}
+.h-sub{font-family:var(--fb);font-size:16px;color:var(--fg2);max-width:560px;margin-top:24px;line-height:1.75;font-weight:400}
+
+/* COLOR BAND */
+.cband{height:4px;display:flex}
+.cband span{flex:1;display:block}
+
+/* STATS */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--mid);padding:0 56px}
+.st-box{padding:32px 0;border-right:1px solid var(--mid);padding-right:28px}
+.st-box:not(:first-child){padding-left:28px}
+.st-box:last-child{border-right:none}
+.st-num{font-family:var(--fd);font-size:clamp(44px,5vw,68px);line-height:1;color:var(--fg);display:flex;align-items:baseline;gap:3px}
+.st-unit{font-family:var(--fm);font-size:12px;color:var(--pink)}
+.st-lbl{font-family:var(--fm);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--fg3);margin-top:7px}
+
+/* GRID LAYOUTS */
+.sec-wrap{padding:96px 56px;border-bottom:1px solid var(--mid);position:relative;overflow:hidden}
+.ghost{position:absolute;top:-10px;right:36px;font-family:var(--fd);font-size:clamp(180px,22vw,300px);color:rgba(255,255,255,.016);line-height:1;pointer-events:none;user-select:none}
+body.light .ghost{color:rgba(0,0,0,.02)}
+.sec-eye{font-family:var(--fm);font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--pink);margin-bottom:56px;display:flex;align-items:center;gap:12px}
+.sec-eye .en{color:var(--fg3);font-size:9px}
+.sec-eye::after{content:'';flex:0 0 40px;height:1px;background:rgba(255,45,120,.4)}
+
+/* GRID CARDS */
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.card{border:1px solid var(--mid);padding:32px;transition:border-color .25s,background .25s;position:relative;overflow:hidden;background:rgba(255,255,255,.005)}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;transition:width .4s var(--ease);background:var(--pink)}
+.card:hover{border-color:rgba(255,45,120,.3);background:rgba(255,45,120,.025)}
+.card:hover::before{width:3px}
+.c-head-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.c-title{font-family:var(--fb);font-size:18px;font-weight:600;color:var(--fg)}
+.c-tag{font-family:var(--fm);font-size:8px;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:1px}
+.c-badge{background:rgba(255,45,120,.12);color:var(--pink);border:1px solid rgba(255,45,120,.25)}
+.c-sub{font-family:var(--fm);font-size:10px;color:var(--fg3);letter-spacing:.06em;margin-bottom:14px}
+.c-desc{font-family:var(--fb);font-size:14.5px;color:var(--fg2);line-height:1.75;font-weight:400}
+.c-desc strong{color:var(--fg);font-weight:600}
+.c-desc .ah{color:var(--pink);font-weight:500}
+.c-bullets{margin-top:14px;list-style:none;display:flex;flex-direction:column;gap:6px}
+.c-bullet{font-family:var(--fb);font-size:13px;color:var(--fg2);padding-left:14px;position:relative}
+.c-bullet::before{content:'◆';position:absolute;left:0;font-size:8px;color:var(--pink);top:3px}
+
+/* CANVAS HEATMAP */
+.heatmap-wrap{border:1px solid var(--mid);overflow:hidden;background:rgba(255,255,255,.005);position:relative}
+.heatmap-wrap canvas{display:block;width:100%}
+.heatmap-cap{font-family:var(--fm);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg3);padding:14px 18px;border-top:1px solid var(--mid);background:var(--dimmer);display:flex;justify-content:space-between;align-items:center}
+#heatmap-tip{font-family:var(--fm);font-size:9px;color:var(--pink);letter-spacing:.1em;transition:opacity .15s;opacity:0}
+
+/* SOCIALS SECTION */
+.socials-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--mid);border:1px solid var(--mid)}
+.soc-card{background:var(--bg);padding:32px;display:flex;flex-direction:column;gap:12px;transition:background .2s;text-decoration:none;position:relative;overflow:hidden}
+.soc-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:0;background:rgba(255,45,120,.05);transition:height .3s}
+.soc-card:hover::before{height:100%}
+.soc-card:hover{background:var(--dimmer)}
+.soc-card:hover .sc-arrow{transform:translate(3px,-3px);color:var(--pink)}
+.sc-head{display:flex;justify-content:space-between;align-items:center}
+.sc-title{font-family:var(--fm);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg2)}
+.sc-arrow{font-size:16px;color:var(--fg3);transition:transform .2s,color .2s}
+.sc-val{font-family:var(--fd);font-size:36px;color:var(--fg);line-height:1}
+.sc-lbl{font-family:var(--fb);font-size:13px;color:var(--fg3)}
+
+/* FOOTER */
+.page-footer{padding:40px 56px;border-top:1px solid var(--mid);display:flex;align-items:center;justify-content:space-between}
+.foot-copy{font-family:var(--fm);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}
+.back-home{font-family:var(--fm);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg3);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color .2s}
+.back-home:hover{color:var(--pink)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .72s var(--ease),transform .72s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:768px){
+  nav{padding:16px 20px;grid-template-columns:1fr auto}
+  .nav-l,.nav-r{display:none}
+  .hero{padding:130px 20px 56px}
+  .stats-strip{grid-template-columns:1fr 1fr;padding:0 20px}
+  .st-box:nth-child(2){border-right:none}
+  .sec-wrap{padding:72px 20px}
+  .cards-grid{grid-template-columns:1fr;gap:24px}
+  .socials-strip{grid-template-columns:1fr}
+  .page-footer{flex-direction:column;gap:14px;align-items:flex-start;padding:28px 20px}
+  #s-pct,#shift-hint{display:none}
+  .ghost{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur-o"></div>
+<div id="prog"></div>
+<div id="s-pct"><div class="s-bar"><div id="s-fill"></div></div><div id="s-num">00</div></div>
+<div id="shift-hint"><kbd>SHIFT</kbd> LIGHTS OUT</div>
+
+<nav id="nav">
+  <div class="nav-l">
+    <a href="index.html" class="nl">Home</a>
+    <a href="index.html#works" class="nl">Projects</a>
+    <a href="education.html" class="nl">Education</a>
+  </div>
+  <div><a class="nav-logo" href="index.html">JS</a></div>
+  <div class="nav-r">
+    <a href="skills.html" class="nl">Skills</a>
+    <a href="community.html" class="nl active">Community</a>
+    <a href="index.html#contact" class="nl">Contact</a>
+    <div class="nav-badge"><span class="nav-dot"></span>Open to Work</div>
+    <span id="clk"></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="splash sp1" aria-hidden="true"></div>
+  <div class="splash sp2" aria-hidden="true"></div>
+  <div class="h-inner">
+    <div class="h-eyebrow"><a href="index.html">← JS</a> / Community</div>
+    <h1 class="h-title">
+      <span class="hline"><span class="hli"><span class="chroma" data-text="COMMUNITY &">COMMUNITY &</span></span></span>
+      <span class="hline"><span class="hli" style="transition-delay:.08s"><span class="chroma" data-text="CONTRIBUTIONS">CONTRIBUTIONS</span></span></span>
+    </h1>
+    <p class="h-sub">Open-source contributions, developer cohort programs, tech communities, and algorithmic practice.</p>
+  </div>
+</div>
+
+<div class="cband" aria-hidden="true">
+  <span style="background:#ff2d78"></span><span style="background:#00c8ff"></span>
+  <span style="background:#9b5de5"></span><span style="background:#b8ff00"></span>
+  <span style="background:#ff6b00"></span>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="st-box reveal"><div class="st-num"><span class="countup" data-t="4">0</span><span class="st-unit"> Projects</span></div><div class="st-lbl">Open-source contributions</div></div>
+  <div class="st-box reveal" style="transition-delay:.06s"><div class="st-num"><span class="countup" data-t="200">0</span><span class="st-unit">+</span></div><div class="st-lbl">LeetCode problems solved</div></div>
+  <div class="st-box reveal" style="transition-delay:.12s"><div class="st-num"><span class="countup" data-t="2">0</span><span class="st-unit"> Org.</span></div><div class="st-lbl">Active community memberships</div></div>
+  <div class="st-box reveal" style="transition-delay:.18s"><div class="st-num">100<span class="st-unit">%</span></div><div class="st-lbl">Remote collaboration capability</div></div>
+</div>
+
+<!-- OPEN SOURCE -->
+<div class="sec-wrap">
+  <div class="ghost" aria-hidden="true">CODE</div>
+  <div class="sec-eye"><span class="en">01</span> Open Source Contributions</div>
+  <div class="cards-grid">
+
+    <div class="card reveal">
+      <div class="c-head-row">
+        <h3 class="c-title">PyCALQ</h3>
+        <span class="c-tag c-badge">Lattice QCD</span>
+      </div>
+      <div class="c-sub">Python / SciPy / HDF5 · 2026</div>
+      <p class="c-desc">Contributed key compatibility fixes to the open-source **PyCALQ** package — a data analysis pipeline for finite-volume lattice QCD calculation fitting.</p>
+      <ul class="c-bullets">
+        <li class="c-bullet">Diagnosed and patched high-dimensional HDF5 IO version compatibility issues.</li>
+        <li class="c-bullet">Refactored serialization routines to support modern H5PY formats.</li>
+        <li class="c-bullet">Collaborated remote-first to ensure pipeline continuity for Lattice QCD research teams.</li>
+      </ul>
+    </div>
+
+    <div class="card reveal" style="transition-delay:.08s">
+      <div class="c-head-row">
+        <h3 class="c-title">sigmond</h3>
+        <span class="c-tag c-badge">Numerical Tools</span>
+      </div>
+      <div class="c-sub">C++ / HDF5 · 2026</div>
+      <p class="c-desc">Contributed formatting and serialization patches to **sigmond** — a high-performance C++ toolset for numerical analysis and calculation output.</p>
+      <ul class="c-bullets">
+        <li class="c-bullet">Resolved compilation bottlenecks on strict C++17 compilers.</li>
+        <li class="c-bullet">Standardised structured scientific data output schema.</li>
+        <li class="c-bullet">Fixed critical file descriptors leaks in parallel HDF5 write operations.</li>
+      </ul>
+    </div>
+
+    <div class="card reveal">
+      <div class="c-head-row">
+        <h3 class="c-title">FastZeta</h3>
+        <span class="c-tag c-badge">Scientific Lib</span>
+      </div>
+      <div class="c-sub">C++ / pybind11 / Python · UMD 2026</div>
+      <p class="c-desc">Made a custom, optimized piecewise Padé quantization approximation algorithm open for computational physics fitters in resonance fitting pipelines at UMD.</p>
+      <ul class="c-bullets">
+        <li class="c-bullet">Achieved up to <span class="ah">2100× performance speedups</span> over conventional libraries.</li>
+        <li class="c-bullet">Exported robust C++ functions to Python via pybind11 for simple integration.</li>
+        <li class="c-bullet">Added symmetry verification scripts tested to machine precision.</li>
+      </ul>
+    </div>
+
+    <div class="card reveal" style="transition-delay:.08s">
+      <div class="c-head-row">
+        <h3 class="c-title">RTSched</h3>
+        <span class="c-tag c-badge">Systems / Simulation</span>
+      </div>
+      <div class="c-sub">C / Linux Systems · 2026</div>
+      <p class="c-desc">Designed and published an open userspace real-time scheduling simulator in C to analyze safety preemption behaviors in embedded environments.</p>
+      <ul class="c-bullets">
+        <li class="c-bullet">Modeled strict non-preemptive, safety-preemptive, and dynamic schedulers.</li>
+        <li class="c-bullet">Built a runtime CLI interface to inject sensor errors and track deadlines.</li>
+        <li class="c-bullet">Provided detailed logging mechanisms for scheduling analysis reports.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- INTERACTIVE MAP -->
+<div class="sec-wrap">
+  <div class="ghost" aria-hidden="true">GRID</div>
+  <div class="sec-eye"><span class="en">02</span> Git Contribution Activity</div>
+  <div class="heatmap-wrap reveal">
+    <canvas id="heatmap-canvas" style="height:140px;width:100%"></canvas>
+    <div class="heatmap-cap">
+      <span>SIMULATED DEV CONTRIBUTION HEATMAP — 365 DAYS</span>
+      <span id="heatmap-tip">Hover cells to inspect</span>
+      <span style="color:var(--pink)">◆ INTERACTIVE</span>
+    </div>
+  </div>
+</div>
+
+<!-- COMMUNITIES -->
+<div class="sec-wrap">
+  <div class="ghost" aria-hidden="true">DEFI</div>
+  <div class="sec-eye"><span class="en">03</span> Communities &amp; Programs</div>
+  <div class="cards-grid">
+
+    <div class="card reveal">
+      <div class="c-head-row">
+        <h3 class="c-title">SheFi (Cohort 16)</h3>
+        <span class="c-tag c-badge">Web3 / DeFi</span>
+      </div>
+      <div class="c-sub">Cohort Alumna · 2025</div>
+      <p class="c-desc">Participated in **SheFi Cohort 16** — a premier education program empowering women in blockchain technology, Web3 concepts, and decentralized finance.</p>
+      <ul class="c-bullets">
+        <li class="c-bullet">Completed modules on smart contracts, consensus protocols, and cryptocurrency mechanics.</li>
+        <li class="c-bullet">Developed hand-on familiarity with DeFi borrowing, lending, and governance protocols.</li>
+        <li class="c-bullet">Joined a global network of female developers and Web3 innovators.</li>
+      </ul>
+    </div>
+
+    <div class="card reveal" style="transition-delay:.08s">
+      <div class="c-head-row">
+        <h3 class="c-title">Girlsphere</h3>
+        <span class="c-tag c-badge">Outreach</span>
+      </div>
+      <div class="c-sub">Community Member · 2024 — Present</div>
+      <p class="c-desc">Active in **Girlsphere** — a community fostering diversity, mentorship, and technical opportunities for girls and women in STEM.</p>
+      <ul class="c-bullets">
+        <li class="c-bullet">Collaborated in peer mentoring and remote study circles.</li>
+        <li class="c-bullet">Shared insights on dual-degree tracks (JKLU &amp; IIT Madras) and research internships.</li>
+        <li class="c-bullet">Advocated for computational and systems-level engineering roles.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- DSA -->
+<div class="sec-wrap" style="border-bottom:none">
+  <div class="ghost" aria-hidden="true">DSA</div>
+  <div class="sec-eye"><span class="en">04</span> Competitive Programming &amp; Socials</div>
+  <div class="socials-strip">
+    <a href="https://leetcode.com" target="_blank" rel="noopener" class="soc-card reveal">
+      <div class="sc-head"><span class="sc-title">LeetCode</span><span class="sc-arrow">↗</span></div>
+      <div class="sc-val">200+</div>
+      <div class="sc-lbl">Data structures &amp; algorithms solved</div>
+    </a>
+    <a href="https://github.com/JharnaSaxena" target="_blank" rel="noopener" class="soc-card reveal" style="transition-delay:.06s">
+      <div class="sc-head"><span class="sc-title">GitHub</span><span class="sc-arrow">↗</span></div>
+      <div class="sc-val">480+</div>
+      <div class="sc-lbl">Commits &amp; repository contributions in 2026</div>
+    </a>
+    <a href="https://linkedin.com" target="_blank" rel="noopener" class="soc-card reveal" style="transition-delay:.12s">
+      <div class="sc-head"><span class="sc-title">LinkedIn</span><span class="sc-arrow">↗</span></div>
+      <div class="sc-val">1.2k</div>
+      <div class="sc-lbl">Connections &amp; updates</div>
+    </a>
+  </div>
+</div>
+
+<footer class="page-footer">
+  <div class="foot-copy">© 2026 Jharna Saxena</div>
+  <a href="index.html" class="back-home">← Back to Home</a>
+</footer>
+
+<script>
+(function(){'use strict';
+  const $=s=>document.querySelector(s);
+  const $$=s=>document.querySelectorAll(s);
+
+  /* cursor */
+  const cur=$('#cur'),curO=$('#cur-o');
+  let mx=innerWidth/2,my=innerHeight/2,ox=mx,oy=my;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+  (function ro(){ox+=(mx-ox)*.13;oy+=(my-oy)*.13;curO.style.left=ox+'px';curO.style.top=oy+'px';requestAnimationFrame(ro)})();
+  document.querySelectorAll('a,button,.card,.soc-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cur.classList.add('big'));
+    el.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+  });
+  document.addEventListener('mousedown',()=>cur.classList.add('press'));
+  document.addEventListener('mouseup',()=>cur.classList.remove('press'));
+
+  /* nav + progress */
+  const nav=$('#nav'),prog=$('#prog'),sfill=$('#s-fill'),snum=$('#s-num');
+  window.addEventListener('scroll',()=>{
+    const s=scrollY,h=document.body.scrollHeight-innerHeight,p=h>0?s/h*100:0;
+    nav.classList.toggle('scrolled',s>60);
+    prog.style.width=p.toFixed(2)+'%';
+    sfill.style.height=p.toFixed(1)+'%';
+    snum.textContent=String(Math.floor(p)).padStart(2,'0');
+  },{passive:true});
+
+  /* clock */
+  function tick(){const d=new Date();$('#clk').textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':')+' IST'}
+  tick();setInterval(tick,1000);
+
+  /* lights out */
+  document.addEventListener('keydown',e=>{if(e.key==='Shift')document.body.classList.toggle('light')});
+  $('#shift-hint').addEventListener('click',()=>document.body.classList.toggle('light'));
+
+  /* hero animate */
+  setTimeout(()=>document.querySelectorAll('.hli').forEach(el=>el.classList.add('in')),80);
+
+  /* reveal */
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*50);io.unobserve(e.target)}});
+  },{threshold:.06});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* count-up */
+  function countUp(el,target,dur=1600){let start=null;(function t(ts){if(!start)start=ts;const p=Math.min((ts-start)/dur,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(e*target);if(p<1)requestAnimationFrame(t)})(performance.now())}
+  const cio=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){countUp(e.target,+e.target.dataset.t);cio.unobserve(e.target)}})},{threshold:.5});
+  document.querySelectorAll('.countup').forEach(el=>cio.observe(el));
+
+  /* HEATMAP CANVAS */
+  const hc=$('#heatmap-canvas');
+  if(hc){
+    const dpr=window.devicePixelRatio||1;
+    let W=hc.offsetWidth||900,H=140;
+    hc.width=W*dpr;hc.height=H*dpr;
+    const ctx=hc.getContext('2d');
+    ctx.scale(dpr,dpr);
+
+    const cols=53,rows=7;
+    const cellW=10,cellH=10,spacing=4;
+    const gridW=cols*(cellW+spacing)-spacing;
+    const gridH=rows*(cellH+spacing)-spacing;
+    
+    let ox=(W-gridW)/2,oy=(H-gridH)/2;
+    
+    // Generate static matrix of commits density
+    const density=[];
+    for(let c=0;c<cols;c++){
+      density[c]=[];
+      for(let r=0;r<rows;r++){
+        // Higher activity in middle and some clusters
+        let bias=Math.sin(c/5)*1.2+Math.sin(r/2)*.8;
+        let rnd=Math.random()*4;
+        let v=Math.max(0,Math.min(4,Math.floor(rnd+bias)));
+        density[c][r]=v;
+      }
+    }
+
+    let hx=-1,hy=-1;
+    const tooltip=$('#heatmap-tip');
+
+    function drawGrid(){
+      ctx.clearRect(0,0,W,H);
+      
+      // Draw grid
+      for(let c=0;c<cols;c++){
+        for(let r=0;r<rows;r++){
+          const x=ox+c*(cellW+spacing);
+          const y=oy+r*(cellH+spacing);
+          const val=density[c][r];
+          
+          let fill;
+          if(document.body.classList.contains('light')){
+            fill=val===0?'rgba(0,0,0,.05)':val===1?'rgba(255,45,120,.2)':val===2?'rgba(255,45,120,.45)':val===3?'rgba(255,45,120,.7)': 'rgba(255,45,120,1.0)';
+          }else{
+            fill=val===0?'rgba(255,255,255,.04)':val===1?'rgba(255,45,120,.18)':val===2?'rgba(255,45,120,.4)':val===3?'rgba(255,45,120,.65)': 'rgba(255,45,120,.95)';
+          }
+          
+          // hovered cell highlight
+          const isHovered=(c===hx&&r===hy);
+          ctx.fillStyle=fill;
+          ctx.beginPath();
+          ctx.rect(x,y,cellW,cellH);
+          ctx.fill();
+
+          if(isHovered){
+            ctx.shadowBlur=12;
+            ctx.shadowColor='var(--pink)';
+            ctx.strokeStyle='rgba(255,45,120,.95)';
+            ctx.lineWidth=1.5;
+            ctx.stroke();
+            ctx.shadowBlur=0;
+          }
+        }
+      }
+    }
+
+    drawGrid();
+
+    // Listen to changes in theme to redraw
+    const ob=new MutationObserver(drawGrid);
+    ob.observe(document.body,{attributes:true,attributeFilter:['class']});
+
+    hc.addEventListener('mousemove',e=>{
+      const r=hc.getBoundingClientRect();
+      const clientX=e.clientX-r.left;
+      const clientY=e.clientY-r.top;
+      
+      const c=Math.floor((clientX-ox)/(cellW+spacing));
+      const r_idx=Math.floor((clientY-oy)/(cellH+spacing));
+
+      if(c>=0&&c<cols&&r_idx>=0&&r_idx<rows){
+        if(c!==hx||r_idx!==hy){
+          hx=c;hy=r_idx;
+          const val=density[c][r_idx];
+          const commits=val===0?'No':val===1?'1–2':val===2?'3–4':val===3?'5–7':'8+';
+          tooltip.textContent=`${commits} contributions on week ${c+1}, day ${r_idx+1}`;
+          tooltip.style.opacity='1';
+          drawGrid();
+        }
+      }else{
+        if(hx!==-1){hx=-1;hy=-1;tooltip.style.opacity='0';drawGrid()}
+      }
+    });
+
+    hc.addEventListener('mouseleave',()=>{hx=-1;hy=-1;tooltip.style.opacity='0';drawGrid()});
+
+    window.addEventListener('resize',()=>{
+      W=hc.offsetWidth||900;
+      hc.width=W*dpr;hc.height=H*dpr;
+      ctx.scale(dpr,dpr);
+      ox=(W-gridW)/2;oy=(H-gridH)/2;
+      drawGrid();
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
